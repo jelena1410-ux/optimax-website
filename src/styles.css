@@ -1289,3 +1289,17 @@ footer[data-optimax-footer-upgraded='true'] {
   mask-image: linear-gradient(to bottom, #000 0 11%, transparent 14.5%), linear-gradient(to right, #000 0 53%, transparent 58%);
   mask-composite: intersect;
 }
+
+/* Direct service navigation and accessible FAQ. */
+.service-entry { text-decoration: none; }
+.service-entry-link svg { transition: transform 180ms ease; }
+.service-entry:hover .service-entry-link svg, .service-entry:focus-visible .service-entry-link svg { transform: translateX(4px); }
+.faq-list { border-top: 1px solid rgba(108,123,74,.24); }
+.faq-item { border-bottom: 1px solid rgba(108,123,74,.24); }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; cursor: pointer; color: #24251e; font-weight: 600; list-style: none; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary:focus-visible { outline: 2px solid #6c7b4a; outline-offset: 4px; }
+.faq-plus { font-size: 1.45rem; line-height: 1; color: #546337; transition: transform 180ms ease; }
+.faq-item[open] .faq-plus { transform: rotate(45deg); }
+.faq-item p { color: #4c4e43; padding: 0 2rem 1.25rem 0; line-height: 1.75; }
+@media (prefers-reduced-motion: reduce) { .service-entry-link svg, .faq-plus { transition:none; } }

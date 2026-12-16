@@ -52,20 +52,42 @@ export const siteContent = {
     },
   },
 
+  faq: [
+    {
+      "question": "Kada je pravo vrijeme za poslovno savjetovanje?",
+      "answer": "Kada rast poslovanja dovede do preklapanja odgovornosti, uskih grla, odluka bez pouzdanih podataka ili prevelike ovisnosti o vlasniku. Poslovna dijagnostika pomaže utvrditi gdje je najpotrebnija promjena."
+    },
+    {
+      "question": "Što obuhvaća poslovna dijagnostika?",
+      "answer": "Analizu postojećih procesa, uloga, odgovornosti, upravljačkih podataka i uskih grla te prepoznavanje prioriteta za unapređenje poslovanja."
+    },
+    {
+      "question": "Moramo li mijenjati cijelu organizaciju?",
+      "answer": "Ne nužno. Polazište je razumijevanje stvarnog načina rada, nakon čega se predlažu ciljane promjene prema potrebama i prioritetima tvrtke."
+    },
+    {
+      "question": "Kako započeti suradnju i koliko ona košta?",
+      "answer": "Pošaljite kratak opis tvrtke i izazova s kojima se susrećete. Opseg suradnje, trajanje i cijena ovise o potrebama i dogovaraju se nakon razgovora."
+    }
+  ],
+
   heroCards: [
     {
       number: '01',
       title: 'Poslovna dijagnostika',
+      href: '/usluge/poslovna-dijagnostika',
       text: 'Brzo otkrivamo gdje poslovni sustav gubi jasnoću, fokus i upravljivost.',
     },
     {
       number: '02',
       title: 'Optimizacija procesa',
+      href: '/usluge/optimizacija-poslovnih-procesa',
       text: 'Uređujemo tokove rada tako da odgovornosti i prioriteti postanu vidljivi.',
     },
     {
       number: '03',
       title: 'Sustavi upravljanja',
+      href: '/usluge/kpi-pokazatelji-i-upravljanje',
       text: 'Postavljamo ritam, pokazatelje i preglede koji vode sigurnije odluke.',
     },
   ],
@@ -78,24 +100,28 @@ export const siteContent = {
       {
         icon: 'layers',
         title: 'Poslovna arhitektura',
+        href: '/usluge/poslovna-arhitektura',
         text: 'Jasna struktura odgovornosti, odluka i upravljačkog ritma.',
         benefit: 'Manje preklapanja, više jasnoće.',
       },
       {
         icon: 'clipboard',
         title: 'Operativna dijagnostika',
+        href: '/usluge/poslovna-dijagnostika',
         text: 'Identifikacija uskih grla, gubitaka i slabih točaka u svakodnevnom radu.',
         benefit: 'Vidite gdje sustav zapinje.',
       },
       {
         icon: 'chart',
         title: 'Sustavi mjerenja',
+        href: '/usluge/kpi-pokazatelji-i-upravljanje',
         text: 'Postavljanje KPI pokazatelja, upravljačkih pregleda i ritma praćenja.',
         benefit: 'Brojevi koji vode odluke.',
       },
       {
         icon: 'shield',
         title: 'Organizacijska kontrola',
+        href: '/usluge/organizacijska-kontrola',
         text: 'Uvođenje reda, odgovornosti i kontrole bez mikromanagementa.',
         benefit: 'Kontrola bez kaosa.',
       },

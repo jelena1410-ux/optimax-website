@@ -279,11 +279,11 @@ function HeroCards({ items }) {
     <section className="relative bg-graphite-950 px-5 pb-20 text-graphite-100 lg:px-8 lg:pb-24">
       <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-3">
         {items.map((item) => (
-          <article key={item.title} className="hero-service-card reveal">
-            <span className="text-xs font-semibold tracking-[0.24em] text-champagne-400/80">{item.number}</span>
-            <h3 className="mt-5 font-display text-xl font-semibold text-graphite-100">{item.title}</h3>
-            <p className="mt-4 text-sm leading-7 text-graphite-100/70">{item.text}</p>
-          </article>
+          <a key={item.title} href={item.href} className="hero-service-card service-entry reveal group flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-400">
+            <h3 className="font-display text-xl font-semibold text-graphite-100">{item.title}</h3>
+            <p className="mt-4 flex-1 text-sm leading-7 text-graphite-100/70">{item.text}</p>
+            <span className="service-entry-link mt-5 inline-flex items-center gap-2 text-sm font-semibold text-champagne-300">Saznajte više <ArrowRight size={16} aria-hidden="true" /></span>
+          </a>
         ))}
       </div>
     </section>
@@ -354,6 +354,7 @@ function AboutSection({ content }) {
                 <img
                   src={content.founder.photo.src}
                   alt={content.founder.photo.alt}
+                  loading="lazy" decoding="async" width="1254" height="1254"
                   className="founder-photo h-full w-full object-cover object-center"
                   onError={(event) => {
                     event.currentTarget.style.display = 'none';
@@ -371,7 +372,7 @@ function AboutSection({ content }) {
                     </p>
                   </div>
                 </div>
-                <img src="/assets/jelena-bogovic-gold.webp" alt="" aria-hidden="true" className="founder-gold-detail pointer-events-none absolute inset-0 h-full w-full object-cover object-center" />
+                <img src="/assets/jelena-bogovic-gold.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1254" height="1254" className="founder-gold-detail pointer-events-none absolute inset-0 h-full w-full object-cover object-center" />
               </div>
               <span className="absolute bottom-5 left-5 h-px w-20 bg-champagne-400/50" />
               <span className="absolute right-5 top-5 h-20 w-px bg-olive-600/50" />
@@ -861,6 +862,7 @@ function App() {
                     <ChevronRight className="shrink-0" size={18} />
                   </a>
                 </div>
+                <a href="#o-nama" className="hero-experience mt-6 inline-flex self-start items-center gap-2 text-sm text-graphite-100/75 hover:text-champagne-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-400"><CheckCircle2 size={17} className="shrink-0 text-champagne-400" aria-hidden="true" /> Više od 20 godina poslovnog iskustva</a>
               </div>
               <HeroGraphic />
             </div>
@@ -874,17 +876,18 @@ function App() {
           text={services.text}
         />
         <div className="mx-auto mt-14 grid max-w-7xl gap-6 px-5 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          {services.items.map(({ icon, title, text, benefit }, index) => {
+          {services.items.map(({ icon, title, text, benefit, href }, index) => {
             const Icon = serviceIcons[icon] ?? Layers3;
 
             return (
-              <article key={title} className={`service-card reveal ${index === 1 ? 'service-card-featured' : ''}`}>
+              <a key={title} href={href} className={`service-card service-entry reveal group flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700 ${index === 1 ? 'service-card-featured' : ''}`}>
                 <span className="card-index">{String(index + 1).padStart(2, '0')}</span>
                 <Icon className="text-olive-700" size={30} />
                 <h3 className="mt-8 font-display text-xl font-semibold text-graphite-950">{title}</h3>
-                <p className="mt-4 leading-7 text-graphite-700">{text}</p>
+                <p className="mt-4 flex-1 leading-7 text-graphite-700">{text}</p>
                 <p className="mt-6 border-t border-olive-700/15 pt-4 text-sm font-semibold text-olive-800">{benefit}</p>
-              </article>
+                <span className="service-entry-link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-olive-800">Saznajte više <ArrowRight size={16} aria-hidden="true" /></span>
+              </a>
             );
           })}
         </div>
@@ -985,6 +988,24 @@ function App() {
         </div>
       </section>
 
+      <section id="cesta-pitanja" aria-labelledby="faq-title" className="section-ivory scroll-mt-24 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.72fr_1.28fr] lg:px-8">
+          <div>
+            <p className="eyebrow">Prije prvog razgovora</p>
+            <h2 id="faq-title" className="mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-tight sm:text-[2rem] lg:text-[2.45rem]">Česta pitanja</h2>
+            <a href="#kontakt" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-olive-800 hover:underline">Imate drugo pitanje? <ArrowRight size={16} aria-hidden="true" /></a>
+          </div>
+          <div className="faq-list">
+            {siteContent.faq.map(({question, answer}) => (
+              <details key={question} className="faq-item">
+                <summary>{question}<span className="faq-plus" aria-hidden="true">+</span></summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="kontakt" className="section-ivory scroll-mt-24 py-20 sm:py-24 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <div className="reveal">
@@ -1017,15 +1038,15 @@ function App() {
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="field">
                 {contact.form.fields.name.label}
-                <input type="text" name="name" placeholder={contact.form.fields.name.placeholder} required />
+                <input type="text" name="name" autoComplete="name" placeholder={contact.form.fields.name.placeholder} required />
               </label>
               <label className="field">
                 {contact.form.fields.company.label}
-                <input type="text" name="company" placeholder={contact.form.fields.company.placeholder} />
+                <input type="text" name="company" autoComplete="organization" placeholder={contact.form.fields.company.placeholder} />
               </label>
               <label className="field sm:col-span-2">
                 {contact.form.fields.email.label}
-                <input type="email" name="email" placeholder={contact.form.fields.email.placeholder} required />
+                <input type="email" name="email" autoComplete="email" placeholder={contact.form.fields.email.placeholder} required />
               </label>
               <label className="field sm:col-span-2">
                 {contact.form.fields.message.label}
@@ -1033,9 +1054,11 @@ function App() {
               </label>
             </div>
             <button type="submit" className="premium-submit mt-7 inline-flex min-h-11 w-full items-center justify-center gap-3 bg-olive-800 px-7 py-3.5 text-center font-semibold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-700 sm:w-auto">
-              {ctas.contact}
+              Otvorite e-mail i pošaljite upit
               <ArrowRight className="shrink-0" size={18} />
             </button>
+            <p className="mt-4 text-sm leading-6 text-graphite-700">Obrazac priprema poruku u vašoj e-mail aplikaciji; poruka se šalje tek kada je tamo potvrdite. Možete nam pisati i izravno na <a href={`mailto:${contact.email}`} className="font-semibold underline underline-offset-2">{contact.email}</a>.</p>
+            <a href="#politika-privatnosti" className="mt-3 inline-block text-xs underline underline-offset-2 text-graphite-700">Politika privatnosti</a>
           </form>
         </div>
       </section>
