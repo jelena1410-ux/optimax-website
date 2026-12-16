@@ -77,7 +77,7 @@ function useHashRoute() {
 
 function Logo() {
   return (
-    <a href="#pocetna" className="group mr-10 flex h-11 w-[9.4rem] shrink-0 items-center sm:w-[10.2rem] lg:mr-20 xl:mr-24" aria-label={siteContent.logo.ariaLabel}>
+    <a href="#pocetna" className="group flex h-11 shrink-0 items-center whitespace-nowrap" aria-label={siteContent.logo.ariaLabel}>
       <span className="relative flex min-w-0 flex-col items-start justify-center border-l border-champagne-400/40 pl-3 leading-none">
         <span className="font-display text-[1.32rem] font-semibold tracking-tight text-[#f5f5f2] transition duration-300 group-hover:text-white sm:text-[1.46rem]">
           Opti<span className="text-champagne-400">MAX</span>
@@ -205,16 +205,16 @@ function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-champagne-400/10 bg-graphite-950/80 shadow-[0_12px_42px_rgba(0,0,0,0.12)] backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2.5 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-4 px-5 py-2.5 lg:gap-5 lg:px-8 xl:gap-8">
         <Logo />
-        <nav className="hidden items-center gap-11 xl:gap-14 lg:flex">
+        <nav className="hidden flex-nowrap items-center justify-center gap-4 whitespace-nowrap lg:flex xl:gap-7">
           {siteContent.navigation.map(({ label, href }) => (
             <a key={href} href={href} className="nav-link">
               {label}
             </a>
           ))}
         </nav>
-        <a href="#kontakt" className="header-cta hidden min-h-11 items-center gap-2 px-5 py-2.5 text-[0.82rem] font-semibold text-champagne-100 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-400 lg:flex">
+        <a href="#kontakt" className="header-cta hidden min-h-11 shrink-0 flex-nowrap items-center gap-2 whitespace-nowrap px-4 py-2.5 text-[0.82rem] xl:px-5 font-semibold text-champagne-100 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-400 lg:flex">
           {siteContent.ctas.primary}
           <ArrowRight className="shrink-0" size={16} />
         </a>
@@ -262,21 +262,15 @@ function SectionHeading({ eyebrow, title, text }) {
 
 function HeroGraphic() {
   return (
-    <div className="strategy-room reveal relative min-h-[330px] overflow-hidden sm:min-h-[390px] lg:min-h-[430px]">
-      <div className="strategy-room__ambient" />
-      <div className="strategy-room__architecture" />
-      <div className="strategy-room__table" />
-      <div className="strategy-room__reflection" />
-
-      <div className="strategy-room__statement">
-        <span aria-hidden="true" />
-        <p>
-          Sustav mora voditi posao.
-          <br />
-          Ne ljudi koji gase požare.
-        </p>
-      </div>
-    </div>
+    <figure className="hero-business-photo relative min-h-[300px] overflow-hidden sm:min-h-[390px] lg:min-h-[430px]">
+      <img
+        src="/assets/optimax-business-strategy.webp"
+        alt="Poslovni tim u suvremenoj dvorani za sastanke zajednički analizira prioritete i planira rast poslovanja."
+        className="absolute inset-0 h-full w-full object-cover"
+        fetchPriority="high"
+        decoding="async"
+      />
+    </figure>
   );
 }
 
