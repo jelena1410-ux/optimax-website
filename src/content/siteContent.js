@@ -180,7 +180,7 @@ export const siteContent = {
         'OptiMAX Consulting zato nije nastao kao teorijski koncept, već kao rezultat stvarnog iskustva rada u sustavima, upravljanja promjenama i svakodnevnog donošenja poslovnih odluka.',
       ],
       photo: {
-        src: '/assets/jelena-bogovic-corporate.jpg',
+        src: '/assets/jelena-bogovic-portrait.webp',
         alt: 'Jelena Bogović, Founder & Business Architect',
       },
     },

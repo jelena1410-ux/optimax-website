@@ -546,30 +546,8 @@ h3 {
     0 0 42px rgba(203, 185, 135, 0.08);
 }
 
-.founder-image-wrap::before,
-.founder-image-wrap::after {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  content: '';
-}
-
-.founder-image-wrap::before {
-  background:
-    radial-gradient(circle at 18% 10%, rgba(91, 82, 53, 0.62), transparent 34%),
-    linear-gradient(145deg, rgba(203, 185, 135, 0.14), rgba(48, 55, 32, 0.1) 46%, rgba(21, 21, 18, 0.12));
-  mix-blend-mode: color;
-}
-
-.founder-image-wrap::after {
-  background:
-    radial-gradient(circle at 18% 10%, rgba(21, 21, 18, 0.42), transparent 28%),
-    linear-gradient(180deg, rgba(21, 21, 18, 0.08), rgba(21, 21, 18, 0.22));
-}
-
 .founder-photo {
-  filter: saturate(0.58) sepia(0.12) contrast(1.06) brightness(0.94) hue-rotate(-6deg);
+  filter: none;
 }
 
 .about-manifest {

@@ -350,11 +350,11 @@ function AboutSection({ content }) {
           <div className="reveal order-1 lg:order-2">
             <figure className="founder-frame relative overflow-hidden rounded-[1.25rem] border border-champagne-400/25 bg-[linear-gradient(145deg,rgba(245,245,242,0.08),rgba(108,123,74,0.08))] p-2 shadow-[0_28px_90px_rgba(0,0,0,0.34)]">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_12%,rgba(203,185,135,0.16),transparent_34%),linear-gradient(180deg,transparent,rgba(0,0,0,0.18))]" />
-              <div className="founder-image-wrap relative aspect-[4/5] overflow-hidden rounded-[1rem] bg-graphite-900">
+              <div className="founder-image-wrap relative aspect-square overflow-hidden rounded-[1rem] bg-graphite-900">
                 <img
                   src={content.founder.photo.src}
                   alt={content.founder.photo.alt}
-                  className="founder-photo h-full w-full object-cover object-[62%_50%]"
+                  className="founder-photo h-full w-full object-cover object-center"
                   onError={(event) => {
                     event.currentTarget.style.display = 'none';
                     event.currentTarget.nextElementSibling?.classList.remove('hidden');
