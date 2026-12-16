@@ -348,9 +348,9 @@ function AboutSection({ content }) {
           </div>
 
           <div className="reveal order-1 lg:order-2">
-            <figure className="founder-frame relative overflow-hidden rounded-[1.25rem] border border-champagne-400/25 bg-[linear-gradient(145deg,rgba(245,245,242,0.08),rgba(108,123,74,0.08))] p-2 shadow-[0_28px_90px_rgba(0,0,0,0.34)]">
+            <figure className="founder-frame relative overflow-hidden rounded-none border border-champagne-400/25 bg-[linear-gradient(145deg,rgba(245,245,242,0.08),rgba(108,123,74,0.08))] p-2 shadow-[0_28px_90px_rgba(0,0,0,0.34)]">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_12%,rgba(203,185,135,0.16),transparent_34%),linear-gradient(180deg,transparent,rgba(0,0,0,0.18))]" />
-              <div className="founder-image-wrap relative aspect-square overflow-hidden rounded-[1rem] bg-graphite-900">
+              <div className="founder-image-wrap relative aspect-square overflow-hidden rounded-none bg-graphite-900">
                 <img
                   src={content.founder.photo.src}
                   alt={content.founder.photo.alt}
@@ -371,6 +371,7 @@ function AboutSection({ content }) {
                     </p>
                   </div>
                 </div>
+                <img src="/assets/jelena-bogovic-gold.webp" alt="" aria-hidden="true" className="founder-gold-detail pointer-events-none absolute inset-0 h-full w-full object-cover object-center" />
               </div>
               <span className="absolute bottom-5 left-5 h-px w-20 bg-champagne-400/50" />
               <span className="absolute right-5 top-5 h-20 w-px bg-olive-600/50" />

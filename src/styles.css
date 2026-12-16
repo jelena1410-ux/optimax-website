@@ -1283,3 +1283,9 @@ footer[data-optimax-footer-upgraded='true'] {
 @media (max-width: 639px) {
   .hero-business-photo { min-height: 0; aspect-ratio: 5 / 4; }
 }
+
+/* Apply only the recolored logo from the edited photograph; retain the original portrait. */
+.founder-gold-detail {
+  mask-image: linear-gradient(to bottom, #000 0 11%, transparent 14.5%), linear-gradient(to right, #000 0 53%, transparent 58%);
+  mask-composite: intersect;
+}
