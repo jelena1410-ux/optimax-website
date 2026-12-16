@@ -28,7 +28,7 @@ export const siteContent = {
   hero: {
     eyebrow: 'OPTIMAX CONSULTING',
     title: 'Kad poslovanje preraste improvizaciju, uvodimo sustav.',
-    text: 'Pomažemo tvrtkama uvesti red u procese, odgovornosti i upravljačke podatke kako bi odluke bile jasnije, a rezultati mjerljiviji.',
+    text: 'Kroz poslovno savjetovanje i optimizaciju poslovanja pomažemo tvrtkama uvesti red u procese, odgovornosti i upravljačke podatke kako bi odluke bile jasnije, a rezultati mjerljiviji.',
     visual: {
       badge: 'Kako uvodimo red',
       before: {
