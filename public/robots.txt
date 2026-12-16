@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://optimax-consulting.eu/sitemap.xml
+Sitemap: https://www.optimax-consulting.eu/sitemap.xml
