@@ -849,7 +849,7 @@ function App() {
             <div className="absolute inset-0 hero-lines opacity-15" />
             <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-14 sm:gap-12 sm:pb-[4.5rem] lg:grid-cols-[1fr_0.84fr] lg:px-8 lg:pb-20">
               <div className="reveal flex flex-col justify-center">
-                <p className="eyebrow text-champagne-400">POSLOVNA ARHITEKTURA</p>
+                <p className="eyebrow text-champagne-400">POSLOVNO SAVJETOVANJE I POSLOVNA ARHITEKTURA</p>
                 <h1 className="mt-7 max-w-3xl font-display text-[1.9rem] font-semibold leading-[1.09] tracking-tight text-[#f5f5f2] sm:text-[2.38rem] lg:text-[3.1rem]">
                   {hero.title}
                 </h1>
@@ -892,6 +892,21 @@ function App() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section aria-labelledby="detaljne-usluge" className="section-ivory px-5 pb-20 lg:px-8">
+        <div className="mx-auto max-w-7xl border-t border-olive-700/15 pt-10">
+          <h2 id="detaljne-usluge" className="font-display text-2xl font-semibold text-graphite-950">Detaljnije o našim uslugama poslovnog savjetovanja</h2>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/usluge/poslovno-savjetovanje" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Poslovno savjetovanje</a>
+            <a href="/usluge/poslovna-dijagnostika" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Poslovna dijagnostika</a>
+            <a href="/usluge/optimizacija-poslovnih-procesa" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Optimizacija poslovnih procesa</a>
+            <a href="/usluge/poslovna-arhitektura" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Poslovna arhitektura</a>
+            <a href="/usluge/kpi-pokazatelji-i-upravljanje" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">KPI pokazatelji i sustavi upravljanja</a>
+            <a href="/usluge/organizacijska-kontrola" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Organizacijska kontrola</a>
+            <a href="/usluge/strateska-poslovna-podrska" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Strateška poslovna podrška</a>
+          </div>
         </div>
       </section>
 
