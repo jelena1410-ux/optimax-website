@@ -341,7 +341,7 @@ export const siteContent = {
     title: 'Dogovorite poslovnu dijagnostiku',
     text: 'Pošaljite kratku poruku i otvorit ćemo razgovor o tome gdje sustav može donijeti najviše jasnoće.',
     closing: 'Kad poslovanje preraste improvizaciju, vrijeme je za strukturu.',
-    email: 'kontakt@optimax-consulting.hr',
+    email: 'kontakt@optimax-consulting.eu',
     phone: '+385 98 501 011',
     phoneHref: 'tel:+38598501011',
     location: 'Rijeka, Hrvatska',
@@ -430,7 +430,7 @@ export const siteContent = {
         },
         {
           title: 'Kontakt',
-          text: 'Za pitanja o privatnosti možete nas kontaktirati na kontakt@optimax-consulting.hr.',
+          text: 'Za pitanja o privatnosti možete nas kontaktirati na kontakt@optimax-consulting.eu.',
         },
         {
           title: 'AZOP',

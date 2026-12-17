@@ -77,7 +77,7 @@
           <div>
             <h2>Kontakt</h2>
             <div>
-              ${footerLink('kontakt@optimax-consulting.hr', 'mailto:kontakt@optimax-consulting.hr')}
+              ${footerLink('kontakt@optimax-consulting.eu', 'mailto:kontakt@optimax-consulting.eu')}
               ${footerLink('+385 98 501 011', 'tel:+38598501011')}
               <p>Rijeka, Hrvatska</p>
             </div>
