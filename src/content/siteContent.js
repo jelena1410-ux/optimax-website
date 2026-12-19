@@ -27,8 +27,8 @@ export const siteContent = {
 
   hero: {
     eyebrow: 'OPTIMAX CONSULTING',
-    title: 'Kad poslovanje preraste improvizaciju, uvodimo sustav.',
-    text: 'Kroz poslovno savjetovanje i optimizaciju poslovanja pomažemo tvrtkama uvesti red u procese, odgovornosti i upravljačke podatke kako bi odluke bile jasnije, a rezultati mjerljiviji.',
+    title: 'Kad posao raste, ne morate sve nositi sami.',
+    text: 'Poslovno savjetovanje i optimizacija poslovanja koja vam pomaže urediti procese, podijeliti odgovornosti i donositi sigurnije odluke — kako biste imali više vremena za rast svog poslovanja.',
     visual: {
       badge: 'Kako uvodimo red',
       before: {
@@ -94,37 +94,16 @@ export const siteContent = {
 
   services: {
     eyebrow: 'Usluge',
-    title: 'Sustavi koji poslovanje čine jasnijim i stabilnijim',
-    text: 'Radimo na ključnim točkama gdje organizacija treba više reda, manje operativnog pritiska i bolju vezu između odluke, provedbe i rezultata.',
+    title: 'Prava podrška za vaš sljedeći korak.',
+    text: 'Bilo da tek prepoznajete izazov ili već znate što želite promijeniti, krećemo od onoga što je vašoj tvrtki stvarno potrebno.',
     items: [
-      {
-        icon: 'layers',
-        title: 'Poslovna arhitektura',
-        href: '/usluge/poslovna-arhitektura',
-        text: 'Jasna struktura odgovornosti, odluka i upravljačkog ritma.',
-        benefit: 'Manje preklapanja, više jasnoće.',
-      },
-      {
-        icon: 'clipboard',
-        title: 'Operativna dijagnostika',
-        href: '/usluge/poslovna-dijagnostika',
-        text: 'Identifikacija uskih grla, gubitaka i slabih točaka u svakodnevnom radu.',
-        benefit: 'Vidite gdje sustav zapinje.',
-      },
-      {
-        icon: 'chart',
-        title: 'Sustavi mjerenja',
-        href: '/usluge/kpi-pokazatelji-i-upravljanje',
-        text: 'Postavljanje KPI pokazatelja, upravljačkih pregleda i ritma praćenja.',
-        benefit: 'Brojevi koji vode odluke.',
-      },
-      {
-        icon: 'shield',
-        title: 'Organizacijska kontrola',
-        href: '/usluge/organizacijska-kontrola',
-        text: 'Uvođenje reda, odgovornosti i kontrole bez mikromanagementa.',
-        benefit: 'Kontrola bez kaosa.',
-      },
+      { icon: 'compass', title: 'Poslovno savjetovanje', href: '/usluge/poslovno-savjetovanje', text: 'Vanjski pogled na vaše poslovanje, prioritete i prilike za rast.', benefit: 'Jasan smjer.' },
+      { icon: 'clipboard', title: 'Poslovna dijagnostika', href: '/usluge/poslovna-dijagnostika', text: 'Otkrivamo uska grla i točke na kojima se gube vrijeme i fokus.', benefit: 'Znate odakle krenuti.' },
+      { icon: 'workflow', title: 'Optimizacija poslovnih procesa', href: '/usluge/optimizacija-poslovnih-procesa', text: 'Uređujemo svakodnevni rad i pojednostavljujemo tokove.', benefit: 'Manje improvizacije.' },
+      { icon: 'layers', title: 'Poslovna arhitektura', href: '/usluge/poslovna-arhitektura', text: 'Povezujemo uloge, odluke i odgovornosti u jasnu strukturu.', benefit: 'Svatko zna svoju ulogu.' },
+      { icon: 'chart', title: 'KPI pokazatelji i sustavi upravljanja', href: '/usluge/kpi-pokazatelji-i-upravljanje', text: 'Postavljamo preglede koji vas vode do boljih odluka.', benefit: 'Podaci umjesto pretpostavki.' },
+      { icon: 'shield', title: 'Organizacijska kontrola', href: '/usluge/organizacijska-kontrola', text: 'Praćenje odgovornosti i rezultata bez mikromanagementa.', benefit: 'Pregled bez opterećenja.' },
+      { icon: 'users', title: 'Strateška poslovna podrška', href: '/usluge/strateska-poslovna-podrska', text: 'Pomažemo vodstvu pretvoriti prioritete u svakodnevnu provedbu.', benefit: 'Podrška u promjenama.' },
     ],
   },
 
@@ -338,8 +317,8 @@ export const siteContent = {
 
   contact: {
     eyebrow: 'Kontakt',
-    title: 'Dogovorite poslovnu dijagnostiku',
-    text: 'Pošaljite kratku poruku i otvorit ćemo razgovor o tome gdje sustav može donijeti najviše jasnoće.',
+    title: 'Počnimo razgovorom.',
+    text: 'Recite nam što vas u poslovanju najviše opterećuje. Zajedno ćemo vidjeti gdje možemo pomoći.',
     closing: 'Kad poslovanje preraste improvizaciju, vrijeme je za strukturu.',
     email: 'kontakt@optimax-consulting.eu',
     phone: '+385 98 501 011',

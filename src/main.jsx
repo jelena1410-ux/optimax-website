@@ -7,6 +7,12 @@ import {
   ChevronRight,
   ClipboardCheck,
   Layers3,
+  Workflow,
+  UsersRound,
+  CalendarDays,
+  ListChecks,
+  Compass,
+  MessageCircle,
   Mail,
   MapPin,
   Menu,
@@ -23,6 +29,9 @@ const serviceIcons = {
   clipboard: ClipboardCheck,
   chart: BarChart3,
   shield: ShieldCheck,
+  workflow: Workflow,
+  compass: Compass,
+  users: UsersRound,
 };
 
 const COOKIE_CONSENT_KEY = 'optimax-cookie-consent';
@@ -264,8 +273,8 @@ function HeroGraphic() {
   return (
     <figure className="hero-business-photo relative min-h-[300px] overflow-hidden sm:min-h-[390px] lg:min-h-[430px]">
       <img
-        src="/assets/optimax-business-strategy.webp"
-        alt="Poslovni tim u suvremenoj dvorani za sastanke zajednički analizira prioritete i planira rast poslovanja."
+        src="/assets/optimax-workshop.webp"
+        alt="Ilustrativni prikaz suradnje: poslovni ljudi zajedno razgovaraju i analiziraju bilješke."
         className="absolute inset-0 h-full w-full object-cover"
         fetchPriority="high"
         decoding="async"
@@ -311,90 +320,125 @@ function PrincipleSection({ content }) {
 
 function AboutSection({ content }) {
   return (
-    <section id="o-nama" className="relative scroll-mt-24 overflow-hidden bg-graphite-950 py-20 text-graphite-100 sm:py-24 lg:py-28">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(203,185,135,0.08),transparent_30%),radial-gradient(circle_at_82%_34%,rgba(108,123,74,0.14),transparent_34%),linear-gradient(180deg,rgba(21,21,18,0),rgba(48,55,32,0.14))]" />
-      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="reveal max-w-3xl">
-          <p className="eyebrow text-champagne-400">{content.eyebrow}</p>
-          <h2 className="mt-5 font-display text-[1.68rem] font-semibold leading-tight tracking-tight text-[#f5f5f2] sm:text-[2.15rem] lg:text-[2.65rem]">
-            {content.title}
-          </h2>
-        </div>
-
-        <div className="reveal mt-10 border-y border-champagne-400/15 py-7 sm:mt-12 sm:py-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-champagne-400/75">OptiMAX Consulting</p>
-          <div className="mt-5 max-w-4xl columns-1 gap-10 space-y-5 text-[15px] leading-relaxed text-graphite-100/70 sm:text-base lg:columns-2">
-            {content.companyParagraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.72fr)] lg:items-start lg:gap-14">
-          <div className="reveal order-2 lg:order-1">
-            <div className="border-l border-champagne-400/45 pl-6 sm:pl-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-champagne-400/80">
-                {content.founder.role}
-              </p>
-              <h3 className="mt-4 font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-[#f5f5f2] sm:text-[2rem]">
-                <a href="/o-nama" className="hover:text-champagne-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-400">{content.founder.name}</a>
-              </h3>
-            </div>
-            <div className="founder-editorial-copy mt-8 text-[15px] leading-relaxed text-graphite-100/70 sm:text-base">
-              {content.founder.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-
-          <div className="reveal order-1 lg:order-2">
-            <figure className="founder-frame relative overflow-hidden rounded-none border border-champagne-400/25 bg-[linear-gradient(145deg,rgba(245,245,242,0.08),rgba(108,123,74,0.08))] p-2 shadow-[0_28px_90px_rgba(0,0,0,0.34)]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_12%,rgba(203,185,135,0.16),transparent_34%),linear-gradient(180deg,transparent,rgba(0,0,0,0.18))]" />
-              <div className="founder-image-wrap relative aspect-square overflow-hidden rounded-none bg-graphite-900">
-                <img
-                  src={content.founder.photo.src}
-                  alt={content.founder.photo.alt}
-                  loading="lazy" decoding="async" width="1254" height="1254"
-                  className="founder-photo h-full w-full object-cover object-center"
-                  onError={(event) => {
-                    event.currentTarget.style.display = 'none';
-                    event.currentTarget.nextElementSibling?.classList.remove('hidden');
-                    event.currentTarget.nextElementSibling?.classList.add('grid');
-                  }}
-                />
-                <div className="hidden h-full place-items-center px-8 text-center">
-                  <div>
-                    <span className="mx-auto block h-px w-16 bg-champagne-400/50" />
-                    <p className="mt-6 font-display text-xl font-semibold text-[#f5f5f2]">{content.founder.name}</p>
-                    <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-champagne-300/80">{content.founder.role}</p>
-                    <p className="mt-6 text-sm leading-7 text-graphite-100/58">
-                      Dodajte fotografiju kao <span className="text-champagne-200">{content.founder.photo.src}</span>.
-                    </p>
-                  </div>
-                </div>
-                <img src="/assets/jelena-bogovic-gold.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1254" height="1254" className="founder-gold-detail pointer-events-none absolute inset-0 h-full w-full object-cover object-center" />
-              </div>
-              <span className="absolute bottom-5 left-5 h-px w-20 bg-champagne-400/50" />
-              <span className="absolute right-5 top-5 h-20 w-px bg-olive-600/50" />
-              <figcaption className="sr-only">
-                {content.founder.photo.alt}
-              </figcaption>
-            </figure>
-            <div className="about-manifest mt-6">
-              <p className="about-statement-label">OPTIMAX PRINCIPLE</p>
-              <blockquote className="about-statement-quote">
-                Najveća vrijednost sustava
-                <br />
-                nije kontrola.
-                <br />
-                Nego jasnoća.
-              </blockquote>
-            </div>
-          </div>
+    <section id="o-nama" className="warm-person dark-section scroll-mt-24">
+      <div className="warm-wrap warm-person-grid">
+        <figure className="warm-portrait">
+          <img src={content.founder.photo.src} alt={content.founder.photo.alt} loading="lazy" decoding="async" width="1254" height="1254" />
+          <img src="/assets/jelena-bogovic-gold.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1254" height="1254" className="founder-gold-detail warm-portrait-overlay" />
+          <figcaption><strong>{content.founder.name}</strong><span>Osnivačica · Business Architect</span></figcaption>
+        </figure>
+        <div className="warm-person-copy">
+          <p className="warm-eyebrow">O nama</p>
+          <h2>Razumijemo ljude iza poslovanja.</h2>
+          <p>OptiMAX Consulting nastao je iz stvarnog iskustva, od vođenja timova i bankarskog sektora do razvoja vlastitih poduzetničkih projekata.</p>
+          <p>Jelena Bogović je poslovna savjetnica i poduzetnica s više od 20 godina iskustva. Razumije koliko vlasniku znači imati jasne odluke, odgovorne ljude i vrijeme za ono što je važno.</p>
+          <div className="warm-stat"><strong>20+</strong><span>godina poslovnog iskustva</span></div>
+          <a className="warm-text-link" href="/o-nama">Upoznajte Jelenu i OptiMAX <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </section>
   );
+}
+
+function WarmServices({ content }) {
+  return (
+    <section id="usluge" className="warm-section warm-paper scroll-mt-24">
+      <div className="warm-wrap">
+        <div className="warm-heading">
+          <p className="warm-eyebrow">Usluge</p>
+          <h2>Prava podrška za vaš sljedeći korak.</h2>
+          <p>{content.text}</p>
+        </div>
+        <div className="warm-services">
+          {content.items.map(({icon,title,text,benefit,href}) => {
+            const Icon = serviceIcons[icon] ?? Layers3;
+            return <a key={href} href={href} className="warm-service">
+              <span className="warm-service-icon"><Icon size={28} strokeWidth={1.6} aria-hidden="true" /></span>
+              <div><h3>{title}</h3><p>{text}</p><small>{benefit}</small></div>
+              <ArrowRight className="warm-service-arrow" size={19} aria-hidden="true" />
+            </a>;
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WarmProcess({ content }) {
+  const icons = [MessageCircle, Workflow, ListChecks, BarChart3];
+  return <section id="kako-radimo" className="warm-section dark-section scroll-mt-24">
+    <div className="warm-wrap warm-process-grid">
+      <div>
+        <p className="warm-eyebrow">Kako radimo</p>
+        <h2>Od prvog razgovora do jasnog sustava.</h2>
+        <p className="warm-intro">Prvo slušamo, zatim zajedno gradimo rješenje koje ima smisla za vaš posao.</p>
+        <figure className="warm-editorial-photo"><img src="/assets/optimax-business-strategy.webp" alt="Ilustrativni prikaz poslovnog razgovora o prioritetima i planiranju rasta" width="1400" height="1120" loading="lazy" decoding="async" /></figure>
+      </div>
+      <ol className="warm-steps">
+        {content.items.map((item,index)=>{
+          const Icon=icons[index];
+          return <li key={item.title}><span className="warm-step-icon"><Icon size={25} strokeWidth={1.5} aria-hidden="true" /></span><div><h3>{index+1}. {item.title}</h3><p>{item.text}</p></div></li>;
+        })}
+      </ol>
+    </div>
+  </section>;
+}
+
+function WarmTransformation() {
+  const pairs=[['Preklapanje odgovornosti','Jasne uloge i odgovornosti'],['Odluke bez pouzdanih podataka','Sigurnije odluke uz KPI pokazatelje'],['Ručni posao i ponavljajuća uska grla','Pregledniji i jednostavniji procesi'],['Vlasnik stalno gasi požare','Bolji pregled i stabilniji ritam rada']];
+  return <section id="nacin-rada" className="warm-section warm-cream scroll-mt-24">
+    <div className="warm-wrap warm-transform-grid">
+      <div className="warm-heading warm-heading-left">
+        <p className="warm-eyebrow">Prepoznajete li se?</p><h2>Od svakodnevnog pritiska do mirnijeg poslovanja.</h2>
+        <p>Kada isti problemi stalno iskrsavaju, često nije problem u ljudima, nego u načinu rada. Zajedno tražimo gdje promjena donosi najveću vrijednost.</p>
+        <a href="#kontakt" className="warm-text-link">Razgovarajmo o vašem poslovanju <ArrowRight size={18} aria-hidden="true" /></a>
+      </div>
+      <div className="warm-transform" aria-label="Primjer mogućih promjena u poslovanju">
+        <div className="warm-transform-head"><span>Danas</span><span aria-hidden="true"></span><span>Naš cilj</span></div>
+        {pairs.map(([before,after])=><div className="warm-transform-row" key={before}><p>{before}</p><ArrowRight size={20} aria-hidden="true" /><p><CheckCircle2 size={18} aria-hidden="true" />{after}</p></div>)}
+        <p className="warm-transform-note">Ciljevi se dogovaraju prema stvarnim potrebama vaše tvrtke.</p>
+      </div>
+    </div>
+  </section>;
+}
+
+function WarmTools({content}) {
+  return <section className="warm-section warm-paper">
+    <div className="warm-wrap">
+      <div className="warm-tools-grid">
+        <div className="warm-heading warm-heading-left">
+          <p className="warm-eyebrow">Poslovni alati</p><h2>Jasni podaci. Jednostavnije odluke.</h2>
+          <p>{content.text}</p>
+          <figure className="warm-editorial-photo warm-desk-photo"><img src="/assets/optimax-business-data.webp" alt="Ilustrativni prikaz rada s poslovnim podacima, grafikonima i bilješkama" width="1200" height="800" loading="lazy" decoding="async" /></figure>
+        </div>
+        <div className="warm-dashboard">
+          <div className="warm-dashboard-header"><div><p className="warm-eyebrow">Primjer alata</p><h3>Upravljački pregled</h3></div><BarChart3 size={30} strokeWidth={1.5} aria-hidden="true" /></div>
+          <div className="warm-dash-metrics">
+            <div><small>Troškovi</small><strong>Plan / stvarno</strong><span>Usporedba</span></div>
+            <div><small>Procesi</small><strong>Rokovi</strong><span>Praćenje</span></div>
+            <div><small>Odgovornost</small><strong>Vlasnik zadatka</strong><span>Jasna uloga</span></div>
+          </div>
+          <div className="warm-chart-title">Primjer procesne mape</div>
+          <div className="warm-flow"><span>Upit</span><ArrowRight size={18} aria-hidden="true"/><span>Obrada</span><ArrowRight size={18} aria-hidden="true"/><span>Provedba</span><ArrowRight size={18} aria-hidden="true"/><span>Praćenje</span></div>
+          <div className="warm-chart-title">Primjer matrice odgovornosti</div>
+          <div className="warm-matrix"><div><strong>Odluka</strong><span>Vodstvo</span></div><div><strong>Provedba</strong><span>Odgovorni tim</span></div><div><strong>Praćenje</strong><span>Dogovoreni KPI</span></div></div>
+          <p className="warm-dashboard-note">Ilustrativan primjer strukture, bez podataka stvarnog klijenta.</p>
+        </div>
+      </div>
+      <div className="warm-tool-strip">{content.items.map((item,index)=>{const Icon=[BarChart3,MessageCircle,Workflow,UsersRound,CalendarDays][index];return <div key={item.title}><Icon size={23} strokeWidth={1.6} aria-hidden="true" /><h3>{item.title}</h3><p>{item.text}</p></div>})}</div>
+    </div>
+  </section>;
+}
+
+function WarmAudience({content,strategic}) {
+  return <section id="za-koga" className="warm-section warm-cream scroll-mt-24">
+    <div className="warm-wrap warm-audience-grid">
+      <div className="warm-heading warm-heading-left"><p className="warm-eyebrow">Za koga radimo</p><h2>Za vlasnike i timove koji žele više prostora za rast.</h2>
+      <p>Svako poslovanje je drugačije. Rješenja prilagođavamo vašoj veličini, načinu rada i prioritetima.</p></div>
+      <div className="warm-audience-list">{content.items.map(item=><p key={item}><CheckCircle2 size={22} strokeWidth={1.6} aria-hidden="true"/>{item}</p>)}</div>
+      <div id="podrska" className="warm-support scroll-mt-24"><div><h3>{strategic.eyebrow}</h3><p>Podrška vodstvu u postavljanju prioriteta, odgovornosti i praćenju provedbe.</p></div><a href="/usluge/strateska-poslovna-podrska" className="warm-text-link">Saznajte više <ArrowRight size={18} aria-hidden="true"/></a></div>
+    </div>
+  </section>;
 }
 
 function EvidenceSection({ content }) {
@@ -840,7 +884,7 @@ function App() {
         <CookiePolicy content={legal.cookies} />
       ) : (
         <>
-          <section id="pocetna" className="hero-stage relative scroll-mt-24 overflow-hidden bg-graphite-950 pt-[6.5rem] text-graphite-100 lg:pt-[7.5rem]">
+          <section id="pocetna" className="hero-stage warm-hero relative scroll-mt-24 overflow-hidden bg-graphite-950 pt-[6.5rem] text-graphite-100 lg:pt-[7.5rem]">
             <div className="absolute inset-0 hero-cinematic" />
             <div className="absolute inset-0 hero-lines opacity-15" />
             <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-14 sm:gap-12 sm:pb-[4.5rem] lg:grid-cols-[1fr_0.84fr] lg:px-8 lg:pb-20">
@@ -867,126 +911,12 @@ function App() {
               <HeroGraphic />
             </div>
           </section>
-          <HeroCards items={heroCards} />
-
-      <section id="usluge" className="section-pad section-ivory scroll-mt-24">
-        <SectionHeading
-          eyebrow={services.eyebrow}
-          title={services.title}
-          text={services.text}
-        />
-        <div className="mx-auto mt-14 grid max-w-7xl gap-6 px-5 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          {services.items.map(({ icon, title, text, benefit, href }, index) => {
-            const Icon = serviceIcons[icon] ?? Layers3;
-
-            return (
-              <a key={title} href={href} className={`service-card service-entry reveal group flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700 ${index === 1 ? 'service-card-featured' : ''}`}>
-                <span className="card-index">{String(index + 1).padStart(2, '0')}</span>
-                <Icon className="text-olive-700" size={30} />
-                <h3 className="mt-8 font-display text-xl font-semibold text-graphite-950">{title}</h3>
-                <p className="mt-4 flex-1 leading-7 text-graphite-700">{text}</p>
-                <p className="mt-6 border-t border-olive-700/15 pt-4 text-sm font-semibold text-olive-800">{benefit}</p>
-                <span className="service-entry-link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-olive-800">Saznajte više <ArrowRight size={16} aria-hidden="true" /></span>
-              </a>
-            );
-          })}
-        </div>
-      </section>
-
-      <section aria-labelledby="detaljne-usluge" className="section-ivory px-5 pb-20 lg:px-8">
-        <div className="mx-auto max-w-7xl border-t border-olive-700/15 pt-10">
-          <h2 id="detaljne-usluge" className="font-display text-2xl font-semibold text-graphite-950">Detaljnije o našim uslugama poslovnog savjetovanja</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <a href="/usluge/poslovno-savjetovanje" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Poslovno savjetovanje</a>
-            <a href="/usluge/poslovna-dijagnostika" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Poslovna dijagnostika</a>
-            <a href="/usluge/optimizacija-poslovnih-procesa" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Optimizacija poslovnih procesa</a>
-            <a href="/usluge/poslovna-arhitektura" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Poslovna arhitektura</a>
-            <a href="/usluge/kpi-pokazatelji-i-upravljanje" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">KPI pokazatelji i sustavi upravljanja</a>
-            <a href="/usluge/organizacijska-kontrola" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Organizacijska kontrola</a>
-            <a href="/usluge/strateska-poslovna-podrska" className="border border-olive-700/20 bg-white/40 px-5 py-4 font-semibold text-olive-800 transition hover:border-olive-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-olive-700">Strateška poslovna podrška</a>
-          </div>
-        </div>
-      </section>
-
-      <PrincipleSection content={principles} />
-
-      <section id="kako-radimo" className="process-section relative scroll-mt-24 overflow-hidden bg-graphite-950 py-16 text-graphite-100 sm:py-20 lg:py-24">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(203,185,135,0.08),transparent_28rem),radial-gradient(circle_at_12%_80%,rgba(108,123,74,0.14),transparent_30rem)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.86fr_1fr] lg:px-8">
-          <div>
-            <p className="eyebrow text-champagne-400">{process.eyebrow}</p>
-            <h2 className="mt-4 font-display text-[1.55rem] font-semibold leading-tight tracking-tight sm:text-[2rem] lg:text-[2.45rem]">
-              {process.title}
-            </h2>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#d9d3c6] sm:text-base">
-              {process.text}
-            </p>
-          </div>
-          <div className="process-timeline grid gap-6">
-            {process.items.map((item, index) => (
-              <div key={item.title} className="process-row reveal">
-                <span className="process-index">{String(index + 1).padStart(2, '0')}</span>
-                <p>
-                  <span className="block font-display text-xl font-semibold text-graphite-100">{item.title}</span>
-                  <span className="mt-2 block text-base leading-7 text-graphite-100/70">{item.text}</span>
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <AboutSection content={about} cta={ctas.primary} />
-
-      <ExpertiseSection content={expertise} />
-
-      <SignalSection signals={signals} results={results} />
-
-      <EvidenceSection content={evidence} />
-
-      <section id="za-koga" className="section-pad section-olive scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-          <div>
-            <p className="eyebrow">{audiences.eyebrow}</p>
-            <h2 className="mt-4 font-display text-[1.55rem] font-semibold leading-tight tracking-tight sm:text-[2rem] lg:text-[2.45rem]">
-              {audiences.title}
-            </h2>
-          </div>
-          <div className="grid gap-4">
-            {audiences.items.map((item) => (
-              <div key={item} className="audience-row reveal">
-                <CheckCircle2 className="shrink-0 text-olive-700" size={22} />
-                <p>{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="podrska" className="section-pad scroll-mt-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="reveal grid items-stretch overflow-hidden border border-champagne-400/15 bg-graphite-950 shadow-premium lg:grid-cols-[0.92fr_1.08fr]">
-            <div className="flex flex-col justify-center p-7 text-graphite-100 sm:p-10 lg:p-12">
-              <p className="eyebrow text-champagne-400">{strategicSupport.eyebrow}</p>
-              <h2 className="mt-5 font-display text-[1.55rem] font-semibold leading-tight tracking-tight sm:text-[2rem] lg:text-[2.45rem]">
-                {strategicSupport.title}
-              </h2>
-              <p className="mt-6 text-lg leading-8 text-graphite-100/70">
-                {strategicSupport.text}
-              </p>
-            </div>
-            <div className="grid gap-px bg-graphite-100/10 p-px sm:grid-cols-2">
-              {strategicSupport.packages.map(({ title, text }) => (
-                <div key={title} className="flex h-full flex-col bg-graphite-900 p-7 transition duration-300 hover:bg-graphite-900/90 sm:p-8">
-                  <Target className="text-champagne-400" size={24} />
-                  <h3 className="mt-8 font-display text-xl font-semibold text-graphite-100">{title}</h3>
-                  <p className="mt-4 leading-7 text-graphite-100/70">{text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+          <WarmTransformation />
+          <WarmServices content={services} />
+          <WarmProcess content={process} />
+          <WarmTools content={evidence} />
+          <AboutSection content={about} />
+          <WarmAudience content={audiences} strategic={strategicSupport} />
 
       <section id="cesta-pitanja" aria-labelledby="faq-title" className="section-ivory scroll-mt-24 py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.72fr_1.28fr] lg:px-8">
@@ -1006,7 +936,7 @@ function App() {
         </div>
       </section>
 
-      <section id="kontakt" className="section-ivory scroll-mt-24 py-20 sm:py-24 lg:py-28">
+      <section id="kontakt" className="warm-contact section-ivory scroll-mt-24 py-20 sm:py-24 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <div className="reveal">
             <p className="eyebrow">{contact.eyebrow}</p>
@@ -1016,9 +946,7 @@ function App() {
             <p className="mt-6 text-lg leading-8 text-graphite-700">
               {contact.text}
             </p>
-            <p className="contact-closing mt-8 font-display text-xl leading-8 text-graphite-950">
-              {contact.closing}
-            </p>
+            
             <div className="mt-8 grid gap-3 text-graphite-800">
               <a href={`mailto:${contact.email}`} className="contact-link">
                 <Mail size={20} />
@@ -1064,7 +992,6 @@ function App() {
       </section>
         </>
       )}
-      <TrustSignalSection />
       <Footer footer={footer} onCookieSettingsOpen={() => setCookieSettingsOpen(true)} />
       <CookieConsent
         content={cookies}
