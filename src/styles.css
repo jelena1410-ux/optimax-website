@@ -1406,3 +1406,10 @@ footer[data-optimax-footer-upgraded='true'] {
 @media(max-width:850px){.warm-transform-grid,.warm-process-grid,.warm-tools-grid,.warm-person-grid,.warm-audience-grid{grid-template-columns:minmax(0,1fr);gap:2rem}.warm-tool-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.warm-portrait{max-width:440px}.warm-services{grid-template-columns:1fr}.warm-service:last-child{grid-column:auto}.warm-support{flex-direction:column;align-items:flex-start}.warm-process-grid .warm-editorial-photo{max-width:620px}}
 @media(max-width:520px){.warm-service{grid-template-columns:40px minmax(0,1fr) 16px;gap:.7rem}.warm-service-icon{width:40px;height:40px}.warm-service-icon svg{width:23px}.warm-transform-row,.warm-transform-head{grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr);gap:.4rem;font-size:.82rem}.warm-transform-row>svg{width:17px}.warm-transform-row p:last-child{gap:.25rem}.warm-transform-row p:last-child svg{width:14px}.warm-flow span{min-width:40%;flex:1}.warm-flow svg:nth-of-type(2){display:none}.warm-dash-metrics{gap:.3rem}.warm-dash-metrics>div{padding:.45rem}.warm-tool-strip{gap:1rem}.warm-hero h1{font-size:2.55rem}}
 @media(prefers-reduced-motion:reduce){.warm-service,.warm-service-arrow{transition:none}}
+
+/* Contact form: accessible delivery state and spam trap. */
+.contact-honeypot{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.premium-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.contact-result{padding:.8rem 1rem;margin-top:1rem;border:1px solid #d5ccba;background:#f8f4eb;color:#423e33;font-size:.95rem;line-height:1.55}
+.contact-result--success{background:#e8eee1;border-color:#a6b69b;color:#344a2a}
+.contact-result--error{background:#fff0eb;border-color:#d6a69a;color:#8a3022}

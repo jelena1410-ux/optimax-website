@@ -850,26 +850,65 @@ function App() {
 
   useScrollReveal(hash);
 
-  const handleContactSubmit = (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const name = data.get('name')?.toString().trim();
-    const company = data.get('company')?.toString().trim();
-    const email = data.get('email')?.toString().trim();
-    const message = data.get('message')?.toString().trim();
+  const [deliveryReady, setDeliveryReady] = React.useState(null);
+  const [contactStatus, setContactStatus] = React.useState({ type: 'idle', text: '' });
+  const sendingRef = React.useRef(false);
 
+  React.useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/contact', { signal: controller.signal, cache: 'no-store' })
+      .then(async (response) => response.ok && (await response.json()).ready === true)
+      .then((ready) => setDeliveryReady(Boolean(ready)))
+      .catch(() => { if (!controller.signal.aborted) setDeliveryReady(false); });
+    return () => controller.abort();
+  }, []);
+
+  const handleContactSubmit = async (event) => {
+    event.preventDefault();
+    if (sendingRef.current || deliveryReady === null) return;
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form));
+    const { name, company, email, message } = Object.fromEntries(
+      Object.entries(data).map(([key, value]) => [key, String(value).trim()])
+    );
     if (!name || !email || !message) {
-      form.reportValidity();
+      setContactStatus({ type: 'error', text: 'Molimo unesite ime, adresu e-pošte i poruku.' });
       return;
     }
 
-    const subject = encodeURIComponent(contact.form.subject);
-    const { fields } = contact.form;
-    const body = encodeURIComponent(
-      `${fields.name.emailLabel}: ${name}\n${fields.company.emailLabel}: ${company || fields.company.fallback}\n${fields.email.emailLabel}: ${email}\n\n${fields.message.emailLabel}:\n${message}`,
-    );
-    window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+    if (!deliveryReady) {
+      const subject = encodeURIComponent(contact.form.subject);
+      const body = encodeURIComponent('Ime: ' + name + '\nTvrtka: ' + (company || '-') + '\nEmail: ' + email + '\n\nPoruka:\n' + message);
+      window.location.href = 'mailto:' + contact.email + '?subject=' + subject + '&body=' + body;
+      return;
+    }
+
+    sendingRef.current = true;
+    setContactStatus({ type: 'sending', text: 'Šaljemo vaš upit…' });
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, company, email, message, website: String(data.website || '') }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.ok !== true) {
+        throw new Error(response.status === 429
+          ? 'Previše pokušaja slanja. Pričekajte nekoliko minuta ili nam se javite e-poštom.'
+          : response.status === 400
+            ? 'Provjerite unesene podatke i pokušajte ponovno.'
+            : 'Slanje zasad nije potvrđeno. Pokušajte kasnije ili nam pišite izravno e-poštom.');
+      }
+      form.reset();
+      setContactStatus({ type: 'success', text: 'Hvala vam! Vaš je upit poslan. Veselimo se razgovoru s vama.' });
+    } catch (error) {
+      setContactStatus({ type: 'error', text: error.message === 'Failed to fetch'
+        ? 'Veza je prekinuta. Poruka nije potvrđena; provjerite vezu ili nam se javite e-poštom.'
+        : (error.message || 'Slanje nije potvrđeno. Pokušajte ponovno ili nam pišite e-poštom.') });
+    } finally {
+      sendingRef.current = false;
+    }
   };
 
   const isPrivacyPage = hash === '#politika-privatnosti';
@@ -966,26 +1005,28 @@ function App() {
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="field">
                 {contact.form.fields.name.label}
-                <input type="text" name="name" autoComplete="name" placeholder={contact.form.fields.name.placeholder} required />
+                <input type="text" name="name" maxLength={120} autoComplete="name" placeholder={contact.form.fields.name.placeholder} required />
               </label>
               <label className="field">
                 {contact.form.fields.company.label}
-                <input type="text" name="company" autoComplete="organization" placeholder={contact.form.fields.company.placeholder} />
+                <input type="text" name="company" maxLength={160} autoComplete="organization" placeholder={contact.form.fields.company.placeholder} />
               </label>
               <label className="field sm:col-span-2">
                 {contact.form.fields.email.label}
-                <input type="email" name="email" autoComplete="email" placeholder={contact.form.fields.email.placeholder} required />
+                <input type="email" name="email" maxLength={254} autoComplete="email" placeholder={contact.form.fields.email.placeholder} required />
               </label>
               <label className="field sm:col-span-2">
                 {contact.form.fields.message.label}
-                <textarea name="message" rows="5" placeholder={contact.form.fields.message.placeholder} required />
+                <textarea name="message" rows="5" maxLength={5000} placeholder={contact.form.fields.message.placeholder} required />
               </label>
             </div>
-            <button type="submit" className="premium-submit mt-7 inline-flex min-h-11 w-full items-center justify-center gap-3 bg-olive-800 px-7 py-3.5 text-center font-semibold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-700 sm:w-auto">
-              Otvorite e-mail i pošaljite upit
+            <div className="contact-honeypot" aria-hidden="true"><label>Web stranica<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
+            <button type="submit" disabled={deliveryReady === null || contactStatus.type === 'sending'} aria-busy={contactStatus.type === 'sending'} className="premium-submit mt-7 inline-flex min-h-11 w-full items-center justify-center gap-3 bg-olive-800 px-7 py-3.5 text-center font-semibold text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-700 sm:w-auto">
+              {contactStatus.type === 'sending' ? 'Slanje…' : deliveryReady === false ? 'Otvorite e-mail i pošaljite upit' : 'Pošaljite upit'}
               <ArrowRight className="shrink-0" size={18} />
             </button>
-            <p className="mt-4 text-sm leading-6 text-graphite-700">Obrazac priprema poruku u vašoj e-mail aplikaciji; poruka se šalje tek kada je tamo potvrdite. Možete nam pisati i izravno na <a href={`mailto:${contact.email}`} className="font-semibold underline underline-offset-2">{contact.email}</a>.</p>
+            {contactStatus.text && <p className={`contact-result contact-result--${contactStatus.type}`} role={contactStatus.type === 'error' ? 'alert' : 'status'}>{contactStatus.text}</p>}
+            <p className="mt-4 text-sm leading-6 text-graphite-700">{deliveryReady === false ? 'Obrazac trenutačno priprema poruku u vašoj e-mail aplikaciji. ' : 'Vaše podatke koristimo isključivo za odgovor na upit. '}Možete nam pisati i izravno na <a href={`mailto:${contact.email}`} className="font-semibold underline underline-offset-2">{contact.email}</a>.</p>
             <a href="#politika-privatnosti" className="mt-3 inline-block text-xs underline underline-offset-2 text-graphite-700">Politika privatnosti</a>
           </form>
         </div>
