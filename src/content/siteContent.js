@@ -14,7 +14,7 @@ export const siteContent = {
     { label: 'Usluge', href: '#usluge' },
     { label: 'Kako radimo', href: '#kako-radimo' },
     { label: 'Za koga radimo', href: '#za-koga' },
-    { label: 'O nama', href: '#o-nama' },
+    { label: 'O nama', href: '/o-nama' },
     { label: 'Kontakt', href: '#kontakt' },
   ],
   navigationToggleLabel: 'Otvori navigaciju',

@@ -4,7 +4,7 @@
     ['Usluge', '#usluge'],
     ['Kako radimo', '#kako-radimo'],
     ['Za koga radimo', '#za-koga'],
-    ['O nama', '#o-nama'],
+    ['O nama', '/o-nama'],
     ['Kontakt', '#kontakt'],
   ];
 

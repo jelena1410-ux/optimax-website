@@ -337,7 +337,7 @@ function AboutSection({ content }) {
                 {content.founder.role}
               </p>
               <h3 className="mt-4 font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-[#f5f5f2] sm:text-[2rem]">
-                {content.founder.name}
+                <a href="/o-nama" className="hover:text-champagne-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-400">{content.founder.name}</a>
               </h3>
             </div>
             <div className="founder-editorial-copy mt-8 text-[15px] leading-relaxed text-graphite-100/70 sm:text-base">
@@ -862,7 +862,7 @@ function App() {
                     <ChevronRight className="shrink-0" size={18} />
                   </a>
                 </div>
-                <a href="#o-nama" className="hero-experience mt-6 inline-flex self-start items-center gap-2 text-sm text-graphite-100/75 hover:text-champagne-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-400"><CheckCircle2 size={17} className="shrink-0 text-champagne-400" aria-hidden="true" /> Više od 20 godina poslovnog iskustva</a>
+                <a href="/o-nama" className="hero-experience mt-6 inline-flex self-start items-center gap-2 text-sm text-graphite-100/75 hover:text-champagne-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-400"><CheckCircle2 size={17} className="shrink-0 text-champagne-400" aria-hidden="true" /> Više od 20 godina poslovnog iskustva</a>
               </div>
               <HeroGraphic />
             </div>
