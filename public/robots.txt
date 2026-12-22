@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.optimax-consulting.eu/sitemap.xml
+Sitemap: https://www.optimax-consulting.eu/sitemap.txt
