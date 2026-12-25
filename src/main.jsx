@@ -331,9 +331,9 @@ function AboutSection({ content }) {
           <p className="warm-eyebrow">O nama</p>
           <h2>Razumijemo ljude iza poslovanja.</h2>
           <p>OptiMAX Consulting nastao je iz stvarnog iskustva, od vođenja timova i bankarskog sektora do razvoja vlastitih poduzetničkih projekata.</p>
-          <p>Jelena Bogović je poslovna savjetnica i poduzetnica s više od 20 godina iskustva. Razumije koliko vlasniku znači imati jasne odluke, odgovorne ljude i vrijeme za ono što je važno.</p>
+          <p>Jelena Bogović, osnivačica OptiMAX Consultinga, poslovna je savjetnica i poduzetnica s više od 20 godina iskustva. Razumije koliko vlasniku znači imati jasne odluke, odgovorne ljude i vrijeme za ono što je važno.</p>
           <div className="warm-stat"><strong>20+</strong><span>godina poslovnog iskustva</span></div>
-          <a className="warm-text-link" href="/o-nama">Upoznajte Jelenu i OptiMAX <ArrowRight size={18} aria-hidden="true" /></a>
+          <a className="warm-text-link" href="/o-nama">Upoznajte Jelenu Bogović <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </section>
@@ -906,7 +906,7 @@ function App() {
                     <ChevronRight className="shrink-0" size={18} />
                   </a>
                 </div>
-                <a href="/o-nama" className="hero-experience mt-6 inline-flex self-start items-center gap-2 text-sm text-graphite-100/75 hover:text-champagne-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-400"><CheckCircle2 size={17} className="shrink-0 text-champagne-400" aria-hidden="true" /> Više od 20 godina poslovnog iskustva</a>
+                <a href="/o-nama" className="hero-experience mt-6 inline-flex self-start items-center gap-2 text-sm text-graphite-100/75 hover:text-champagne-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-champagne-400"><CheckCircle2 size={17} className="shrink-0 text-champagne-400" aria-hidden="true" /> Jelena Bogović · osnivačica OptiMAX Consultinga</a>
               </div>
               <HeroGraphic />
             </div>
