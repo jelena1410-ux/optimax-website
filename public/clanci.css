@@ -27,3 +27,6 @@
 .article-card h2 a:hover{text-decoration:underline}
 .article-read{font-weight:650;color:var(--olive)}
 @media(max-width:720px){.article-wrap{padding-block:22px 40px}.article-photo{margin-bottom:25px}.article-card{grid-template-columns:1fr}.article-prose{font-size:17px}.articles-grid{padding-block:30px 48px}.articles-page .article-hero{padding-block:34px}}
+
+/* More than one editorial article and a responsive comparison table. */
+.articles-grid{display:grid;gap:28px}.article-card{width:100%}.article-table-wrap{overflow-x:auto;margin:1.5em 0;max-width:100%}.article-table{width:100%;border-collapse:collapse;font-size:clamp(14px,2.1vw,17px);line-height:1.4;background:#fffaf0}.article-table caption{text-align:left;color:#625b4b;font-size:14px;padding:0 0 8px}.article-table th,.article-table td{border:1px solid var(--line);padding:11px 12px}.article-table thead th{background:var(--dark);color:#fff;text-align:left;font-weight:650}.article-table tbody th{text-align:left;font-weight:600}.article-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:480px){.articles-grid{gap:20px}.article-table th,.article-table td{padding:9px 6px}}
