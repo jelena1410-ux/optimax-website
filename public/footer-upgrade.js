@@ -5,6 +5,7 @@
     ['Kako radimo', '#kako-radimo'],
     ['Za koga radimo', '#za-koga'],
     ['O nama', '/o-nama'],
+    ['Članci', '/clanci'],
     ['Kontakt', '#kontakt'],
   ];
 
